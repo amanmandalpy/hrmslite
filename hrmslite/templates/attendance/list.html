@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Attendance Records</h2>
+
+<a href="/attendance/add/" class="btn btn-primary mb-3">Mark Attendance</a>
+
+{% if attendance_records %}
+<table class="table table-bordered">
+    <tr>
+        <th>Employee</th>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+
+    {% for record in attendance_records %}
+    <tr>
+        <td>{{ record.employee.full_name }}</td>
+        <td>{{ record.date }}</td>
+        <td>
+            {% if record.status == "Present" %}
+                <span class="badge bg-success">Present</span>
+            {% else %}
+                <span class="badge bg-danger">Absent</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<div class="alert alert-info">
+    No attendance records found.
+</div>
+{% endif %}
+
+{% endblock %}
